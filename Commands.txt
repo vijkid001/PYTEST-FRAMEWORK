@@ -1,0 +1,58 @@
+----------
+
+EXEC
+python -m pytest -v -s
+
+to run specific test
+python -m pytest -v -s tests/test_users_api.py::test_create_user_validation
+----------
+
+
+
+Youtube Video
+https://www.youtube.com/watch?v=uuHYFPQ8FJQ&list=PLHT5rv7PEE4N3ol8lBoxHBmzWvVW2UwmC&index=14
+
+Installing requirements: To install the necessary libraries (pytest, requests, and pytest-html) listed in the requirements.txt file, use the following command:
+pip3 install -r requirements.txt (3:45)
+
+Activating a virtual environment: To switch to a specific virtual environment (the creator uses this to ensure the correct environment path is used), the following path command is used:
+source /bin/activate (8:08)
+
+Running the test suite: To run the created test cases and view printed output in the terminal, use the following command:
+pytest -s (20:56)
+
+----------
+
+Structure project folder
+
+utils/: Used to store your predefined methods and utility functions (1:04 - 1:12).
+test/: Dedicated folder to keep all your test scripts and test cases (1:13 - 1:17).
+data/: Used for storing JSON files and other related data files (1:18 - 1:26).
+reports/: Reserved directory where your generated test reports will be saved (1:27 - 1:30).
+Additionally, you need to include these essential configuration and requirement files in the root of your project:
+
+requirements.txt: Lists all necessary dependencies such as pytest, requests, and pytest-html (1:32 - 2:02).
+pytest.ini: The configuration file where you set up your test run parameters (2:07 - 2:18).
+conftest.py: The main file used to write reusable configuration methods and fixtures (2:19 - 2:34).
+
+
+-----------
+
+Discuss each important file
+The framework structure involves several key files, each serving a specific purpose in organizing and running the automation project (1:00 - 2:34):
+
+requirements.txt: This file manages your project's dependencies. It lists the necessary libraries, such as pytest, requests, and pytest-html, which are installed via the terminal to ensure the environment is ready for testing (1:32 - 2:02, 3:45).
+
+pytest.ini: This is the configuration file for Pytest. It defines how your test runs behave, including settings like maximum retries for failed tests and paths for HTML report generation (2:07 - 2:18, 4:24 - 5:36).
+
+conftest.py: A central file for your framework's configuration. It is used to define Pytest hook methods (like
+
+pytest_configure for report setups) and fixtures that handle setup/teardown logic globally across your test files (2:19 - 2:34, 6:47 - 7:00, 12:48 - 13:12).
+
+apis.py (within utils/): While technically a utility file, it is vital for storing your API-specific classes and methods. It encapsulates the base URL, headers, and request logic (like GET requests), keeping your test scripts clean and reusable (13:16 - 17:35).
+
+Test Script Files (within test/): These files, such as test_get_user.py, contain your actual test cases. They import your utility methods to interact with the APIs and perform assertions (like checking status codes) to validate the expected outcomes (1:13 - 1:17, 17:41 - 21:52).
+
+
+
+
