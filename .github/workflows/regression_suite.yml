@@ -1,6 +1,8 @@
 name: Regression suite
 
 on:
+  workflow_dispatch:
+
   push:
     branches:
       - master
@@ -8,8 +10,6 @@ on:
   pull_request:
     branches:
       - master
-  schedule:
-    - cron: '30 2 * * *'   
 
 jobs:
   run-tests:
@@ -17,10 +17,10 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v2
+        uses: actions/setup-python@v7
         with:
           python-version: '3.9'
 
@@ -31,11 +31,11 @@ jobs:
 
       - name: Run tests
         run: |
-          pytest
+          python -m pytest -s --html=report.html --self-contained-html
 
       - name: Upload Report
-        if: always()
-        uses: actions/upload-artifact@v4
+        if: always() && hashFiles('report.html') != ''
+        uses: actions/upload-artifact@v7
         with:
           name: pytest-report
           path: report.html
