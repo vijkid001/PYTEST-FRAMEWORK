@@ -3,11 +3,11 @@ name: Regression suite
 on:
   push:
     branches:
-      - main
+      - master
 
   pull_request:
     branches:
-      - main
+      - master
   schedule:
     - cron: '30 2 * * *'   
 
