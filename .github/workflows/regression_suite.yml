@@ -34,8 +34,9 @@ jobs:
           python -m pytest -s --html=report.html --self-contained-html
 
       - name: Upload Report
-        if: always() && hashFiles('report.html') != ''
-        uses: actions/upload-artifact@v7
+        if: always()
+        uses: actions/upload-artifact@v4
         with:
           name: pytest-report
           path: report.html
+          if-no-files-found: warn
